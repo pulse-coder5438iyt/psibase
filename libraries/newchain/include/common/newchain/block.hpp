@@ -7,9 +7,9 @@
 #include <eosio/crypto.hpp>
 #include <eosio/fixed_bytes.hpp>
 #include <eosio/time.hpp>
-#include <newchain/crypto.hpp>
+#include <psibase/crypto.hpp>
 
-namespace newchain
+namespace psibase
 {
    // TODO: Rename to contract_num?
    using account_num = uint32_t;
@@ -113,4 +113,4 @@ namespace newchain
    };
    EOSIO_REFLECT(block_info, base block_header, id)
 
-}  // namespace newchain
+}  // namespace psibase
