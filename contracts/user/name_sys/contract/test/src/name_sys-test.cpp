@@ -7,4 +7,4 @@
 
 using namespace psibase;
 
-TEST_CASE("Create display name") {}
+TEST_CASE("Test case 1") {}
