@@ -22,15 +22,14 @@ sequenceDiagram
     activate Core applet
     Core applet-->>Psibase blockchain: 
     Psibase blockchain-->>Core applet: Return dex applet
-    note over Core applet: Core sees that dex applet <br> requires token applet
-    Core applet-->>Psibase blockchain: Request token applet
-    Psibase blockchain-->>Core applet: 
     Core applet-->>Alice: 
     deactivate Core applet
 
     Alice->>Dex applet: Request to send tokens to dex
     activate Dex applet
     Dex applet-->>Core applet: Token transfer request
+    Core applet-->>Psibase blockchain: Request token applet
+    Psibase blockchain-->>Core applet: 
     Core applet-->>Token applet: Is Dex applet allowed to act on Alice's behalf?
     activate Token applet
     Note over Token applet: Check local storage <br> [No answer found]
