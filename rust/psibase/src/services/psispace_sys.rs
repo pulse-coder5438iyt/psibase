@@ -6,7 +6,7 @@ pub mod service {
     use crate::http::HttpRequest;
 
     #[action]
-    fn serveSys(request: HttpRequest) -> Option<HttpRequest> {
+    fn serveSys(request: HttpRequest) -> Option<crate::http::HttpReply> {
         unimplemented!()
     }
 
