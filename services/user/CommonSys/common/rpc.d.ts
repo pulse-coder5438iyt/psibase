@@ -114,6 +114,10 @@ declare module "common/rpc.mjs" {
         transaction: any,
         privateKeys?: string[] // TODO: remove optional once we're done with fake-auth
     ): Promise<any>;
+    function packAndDigestTransaction(
+        baseUrl: string,
+        transaction: any
+    ): Promise<any>;
     function verifyFields(obj: any, fieldNames: any): boolean;
 
     function postGraphQLGetJson<GqlResponse>(
@@ -122,4 +126,21 @@ declare module "common/rpc.mjs" {
     ): Promise<GqlResponse>;
 
     function uint8ArrayToHex(data: Uint8Array): string;
+
+    interface GetClaimParams {
+        service: string;
+        sender: string;
+        method: string;
+        params: any;
+    }
+
+    type Claim = {
+        service: string;
+        rawData: string; // hex bytes
+    };
+
+    type WrappedClaim = {
+        claim: Claim;
+        pubkey: string; // Public key string
+    };
 }
