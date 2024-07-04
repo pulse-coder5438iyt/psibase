@@ -1,58 +1,45 @@
 "use client";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { UseFormReturn } from "react-hook-form";
 import { z } from "zod";
 import {
     Form,
     FormControl,
+    FormDescription,
     FormField,
     FormItem,
     FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+} from "../ui/form";
+import { Input } from "../ui/input";
 
-const FormSchema = z.object({
-    name: z.string(),
+const BlockProducerSchema = z.object({
+    name: z.string().min(2),
 });
 
-type Schema = z.infer<typeof FormSchema>;
-
-const defaultValues = {
-    name: "",
-};
-
 interface Props {
-    onSubmit: (data: Schema) => void | Promise<void>;
-    existingValues?: Schema | undefined;
+    form: UseFormReturn<z.infer<typeof BlockProducerSchema>>;
 }
 
-export const BlockProducerForm = ({ onSubmit, existingValues }: Props) => {
-    const form = useForm<z.infer<typeof FormSchema>>({
-        resolver: zodResolver(FormSchema),
-        defaultValues: existingValues || defaultValues,
-    });
-
-    form.trigger()
-
-    return (
-        <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormControl>
-                                <Input
-                                    placeholder="Block producer name"
-                                    {...field}
-                                />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                />
-            </form>
-        </Form>
-    );
-};
+export const BlockProducerForm = ({ form }: Props) => (
+    <Form {...form}>
+        <form className="space-y-6">
+            <FormField
+                control={form.control}
+                name="name"
+                render={({ field }) => (
+                    <FormItem>
+                        <FormControl>
+                            <Input
+                                placeholder="Block producer name"
+                                {...field}
+                            />
+                        </FormControl>
+                        <FormDescription>
+                            Must be a valid psibase account name
+                        </FormDescription>
+                        <FormMessage />
+                    </FormItem>
+                )}
+            />
+        </form>
+    </Form>
+);
