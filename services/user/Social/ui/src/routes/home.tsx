@@ -1,35 +1,37 @@
 import type { Mail } from "../fixtures/data";
 
 import { useLoaderData } from "react-router-dom";
-import { Search } from "lucide-react";
 
-import { Input } from "@shadcn/input";
 import {
     ResizableHandle,
     ResizablePanel,
     ResizablePanelGroup,
 } from "@shadcn/resizable";
 import { Separator } from "@shadcn/separator";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@shadcn/tabs";
 
 import { MailDisplay } from "@components/mail-display";
 import { MailList } from "@components/mail-list";
 
+import { useLocalMail, useMail } from "@hooks/use-mail";
+import { Dialog } from "@shadcn/dialog";
+import {
+    ComposeDialog,
+    ComposeDialogTriggerIconWithTooltip,
+} from "@components";
+
 import { mails } from "../fixtures/data";
-import { useMail } from "../fixtures/use-mail";
+import { useEffect } from "react";
 
 export const homeLoader = () => {
     return { mails };
 };
 
 export function Home() {
-    // while this isn't strictly necessary right now (we could use accounts and mails directly,
-    // this is a good example of how to use useLoaderData() and could come in handy in the future.
-    const { mails: mailData } = useLoaderData() as {
-        mails: Mail[];
-    };
+    const [_, _a, setSelectedMessageId] = useLocalMail();
 
-    const [mail] = useMail();
+    useEffect(() => {
+        setSelectedMessageId("");
+    }, []);
 
     return (
         <ResizablePanelGroup
@@ -38,57 +40,34 @@ export function Home() {
             autoSaveId="post-list-panels"
         >
             <ResizablePanel minSize={30} id="list" order={3}>
-                <Tabs defaultValue="all">
-                    <div className="flex items-center px-4 py-2">
-                        <h1 className="text-xl font-bold">Feed</h1>
-                        <TabsList className="ml-auto">
-                            <TabsTrigger
-                                value="all"
-                                className="text-zinc-600 dark:text-zinc-200"
-                            >
-                                All
-                            </TabsTrigger>
-                            <TabsTrigger
-                                value="members"
-                                className="text-zinc-600 dark:text-zinc-200"
-                            >
-                                Members
-                            </TabsTrigger>
-                            <TabsTrigger
-                                value="non-members"
-                                className="text-zinc-600 dark:text-zinc-200"
-                            >
-                                Non-members
-                            </TabsTrigger>
-                        </TabsList>
+                <div className="flex items-center justify-between px-4">
+                    <h1 className="text-xl font-bold">Inbox</h1>
+                    <div className="flex items-center gap-2">
+                        <Dialog>
+                            <ComposeDialog
+                                trigger={
+                                    <ComposeDialogTriggerIconWithTooltip />
+                                }
+                            />
+                        </Dialog>
                     </div>
-                    <Separator />
-                    <div className="bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-                        <form>
-                            <div className="relative">
-                                <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                                <Input placeholder="Search" className="pl-8" />
-                            </div>
-                        </form>
-                    </div>
-                    <TabsContent value="all" className="m-0">
-                        <MailList items={mailData} />
-                    </TabsContent>
-                    <TabsContent value="members" className="m-0">
-                        <MailList
-                            items={mailData.filter((item) => !item.read)}
-                        />
-                    </TabsContent>
-                </Tabs>
+                </div>
+                <Separator />
+                {/* <div className="bg-background/95 p-4 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+                    <form>
+                        <div className="relative">
+                            <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input placeholder="Search" className="pl-8" />
+                        </div>
+                    </form>
+                </div> */}
+                <div className="py-4">
+                    <MailList filter="inbox" />
+                </div>
             </ResizablePanel>
             <ResizableHandle withHandle />
-            <ResizablePanel id="post" order={4}>
-                <MailDisplay
-                    mail={
-                        mailData.find((item) => item.id === mail.selected) ||
-                        null
-                    }
-                />
+            <ResizablePanel id="message" order={4}>
+                <MailDisplay />
             </ResizablePanel>
         </ResizablePanelGroup>
     );
