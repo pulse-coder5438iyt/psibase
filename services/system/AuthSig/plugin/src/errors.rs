@@ -4,6 +4,7 @@ use crate::bindings::host::common::types::{Error, PluginId};
 pub enum ErrorType {
     NotYetImplemented,
     CryptoError,
+    Unauthorized,
 }
 
 fn my_plugin_id() -> PluginId {
@@ -25,6 +26,11 @@ impl ErrorType {
                 code: self as u32,
                 producer: my_plugin_id(),
                 message: format!("Crypto error: {}", msg),
+            },
+            ErrorType::Unauthorized => Error {
+                code: self as u32,
+                producer: my_plugin_id(),
+                message: format!("Unauthorized: {}", msg),
             },
         }
     }
