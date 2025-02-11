@@ -18,8 +18,8 @@ export const usePublishApp = () =>
       await supervisor.functionCall({
         method: publish ? "publishApp" : "unpublishApp",
         params: [account],
-        service: "registry",
-        intf: "developer",
+        service: "workshop",
+        intf: "registry",
       });
 
       return null;
