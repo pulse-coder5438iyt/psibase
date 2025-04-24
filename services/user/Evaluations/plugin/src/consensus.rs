@@ -9,7 +9,7 @@ pub fn remove_eliminated_options(submissions: Vec<Vec<u8>>, options_size: u8) ->
     let unranked_counts: HashMap<u8, u8> = submissions
         .iter()
         .flat_map(|ranked| {
-            (1..options_size)
+            (1..options_size + 1)
                 .filter(|o| !ranked.contains(o))
                 .collect::<Vec<u8>>()
         })
@@ -17,7 +17,7 @@ pub fn remove_eliminated_options(submissions: Vec<Vec<u8>>, options_size: u8) ->
             *acc.entry(option).or_insert(0) += 1;
             acc
         });
-
+    
     let eliminated_options: Vec<u8> = unranked_counts
         .into_iter()
         .filter(|(_, count)| count >= &elimination_threshold)
@@ -56,7 +56,8 @@ pub fn calculate_consensus(
             .collect(),
         options_size,
     );
-    let unique_ranked_options: HashSet<u8> = ranked_options.iter().flatten().cloned().collect();
+    let mut unique_ranked_options: Vec<u8> = ranked_options.iter().flatten().cloned().collect::<HashSet<u8>>().into_iter().collect();
+    unique_ranked_options.sort();
 
     let mut results: Vec<(u8, f64)> = unique_ranked_options
         .iter()
