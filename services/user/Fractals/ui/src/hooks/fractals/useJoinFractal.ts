@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { supervisor } from "@/supervisor";
 
+import { fractalsService } from "@/lib/constants";
 import { AwaitTime } from "@/lib/globals";
 import QueryKey from "@/lib/queryKeys";
 import { zAccount } from "@/lib/zod/Account";
@@ -22,7 +23,7 @@ export const useJoinFractal = () =>
             void (await supervisor.functionCall({
                 method: "join",
                 params: [fractal],
-                service: "fractals",
+                service: fractalsService,
                 intf: "api",
             }));
         },
