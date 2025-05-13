@@ -4,14 +4,11 @@ import { z } from "zod";
 import { getSupervisor } from "@psibase/common-lib";
 
 import { fractalsService } from "@/lib/constants";
-import { zAccount } from "@/lib/zod/Account";
 
 import { useCurrentUser } from "../useCurrentUser";
 
 const Params = z.object({
-    owner: zAccount,
-    id: z.number(),
-    registrant: zAccount,
+    evaluationId: z.number(),
 });
 
 export const useRegister = () => {
@@ -22,11 +19,13 @@ export const useRegister = () => {
                 throw new Error("User not found");
             }
 
+            console.log({ params }, "are the params");
+
             void (await getSupervisor().functionCall({
                 method: "register",
                 service: fractalsService,
                 intf: "api",
-                params: [params.owner, params.id, currentUser],
+                params: [params.evaluationId],
             }));
 
             // TODO:
