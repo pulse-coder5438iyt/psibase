@@ -1,14 +1,44 @@
 {
     "compilerOptions": {
-        "composite": true,
+        "tsBuildInfoFile": ".tmp/tsconfig.node.tsbuildinfo",
+        "target": "ES2023",
+        "lib": ["ES2023"],
         "module": "ESNext",
+        "skipLibCheck": true,
+        "incremental": true,
+
+        /* Bundler mode */
         "moduleResolution": "bundler",
-        "allowSyntheticDefaultImports": true,
+        "allowImportingTsExtensions": true,
+        "moduleDetection": "force",
+        "noEmit": true,
+
+        /* Linting */
         "strict": true,
-        "skipLibCheck": true
+        "noUnusedLocals": true,
+        "noUnusedParameters": true,
+        "noFallthroughCasesInSwitch": true,
+        "noUncheckedSideEffectImports": true,
+        "allowSyntheticDefaultImports": true,
+        "forceConsistentCasingInFileNames": true,
+
+        /* Base Options: */
+        "esModuleInterop": true,
+        "allowJs": true,
+        "resolveJsonModule": true,
+        "isolatedModules": true,
+
+        /* Paths */
+        "baseUrl": "./",
+        "paths": {
+            "@/*": ["./src/*"],
+            "@psibase/common-lib": [
+                "../../../user/CommonApi/common/packages/common-lib/src"
+            ],
+            "@psibase/common-lib/*": [
+                "../../../user/CommonApi/common/packages/common-lib/src/*"
+            ]
+        }
     },
-    "include": [
-        "vite.config.ts",
-        "../../../vite.shared.ts"
-    ]
+    "include": ["vite.config.mts"]
 }
