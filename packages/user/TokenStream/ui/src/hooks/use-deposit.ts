@@ -33,11 +33,10 @@ export const useDeposit = () =>
 
             toast.success(`Deposited into stream.`, {
                 id: toastId,
-                description: `${amount}`,
             });
         },
         onSuccess: (_, { nftId }) => {
-            queryClient.invalidateQueries({
+            queryClient.refetchQueries({
                 queryKey: QueryKey.stream(nftId),
             });
         },
