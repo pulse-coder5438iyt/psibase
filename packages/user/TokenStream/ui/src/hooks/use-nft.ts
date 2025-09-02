@@ -1,13 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
+import { z } from "zod";
 
 import { getNft } from "@/lib/getNft";
-import QueryKey, { OptionalNumber } from "@/lib/queryKeys";
+import QueryKey, { OptionalString } from "@/lib/queryKeys";
 
-export const useNft = (id: OptionalNumber) =>
+export const useNft = (id: OptionalString) =>
     useQuery({
         queryKey: QueryKey.nft(id),
         queryFn: async () => {
-            return getNft(id!);
+            return getNft(z.number().parse(Number(id)));
         },
         enabled: !!id,
     });
