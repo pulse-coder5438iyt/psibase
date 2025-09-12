@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { formatThousands } from "@/lib/formatNumber";
+import { formatThousands } from "./format-number";
 
 const Decimal = z.number().or(z.string());
 
