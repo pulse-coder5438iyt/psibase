@@ -33,7 +33,7 @@ const checkImageExists = (
 
 const Type = z.enum(["default", "generated", "uploaded"]);
 
-const AvatarState = z.object({
+export const AvatarState = z.object({
     avatarSrc: z.string(),
     type: Type,
 });
