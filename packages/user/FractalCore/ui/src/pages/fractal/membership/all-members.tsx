@@ -1,7 +1,6 @@
 import dayjs from "dayjs";
 
 import { useMembers } from "@/hooks/fractals/use-members";
-import { useScores } from "@/hooks/fractals/use-scores";
 import { getMemberLabel } from "@/lib/getMemberLabel";
 
 import { cn } from "@shared/lib/utils";
@@ -14,34 +13,16 @@ import {
     TableRow,
 } from "@shared/shadcn/ui/table";
 import { useFractalAccount } from "@/hooks/fractals/use-fractal-account";
-import { useGuildBySlug } from "@/hooks/use-guild-slug-status";
-import { useGuildSlug } from "@/hooks/use-guild-id";
 
-const formatScore = (num: number): string => {
-    // Would it be neat to make the score a flat integer out of 100?
-    return Math.floor((num / 6) * 100).toString();
-};
+
 
 export const AllMembers = () => {
     const currentFractal = useFractalAccount();
 
     const { data: members } = useMembers(currentFractal);
-    const guildSlug = useGuildSlug()
-    const { data: guild } = useGuildBySlug(currentFractal, guildSlug)
-    const { data: scores } = useScores(guild?.evalInstance?.evaluationId);
 
     const sortedMembers = (members || [])
-        .map((member) => {
-            const score = scores?.find(
-                (score) =>
-                    score.member == member.account
-            );
-            return {
-                ...member,
-                score: score ? score.score : 0,
-            };
-        })
-        .sort((a, b) => b.score - a.score);
+        .sort((a, b) => new Date(a.createdAt).valueOf() - new Date(b.createdAt).valueOf());
 
     return (
         <div className="mx-auto w-full max-w-screen-lg p-4 px-6">
@@ -53,7 +34,6 @@ export const AllMembers = () => {
                     <TableHeader>
                         <TableRow>
                             <TableHead>Account</TableHead>
-                            <TableHead>Reputation</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead>Created At</TableHead>
                         </TableRow>
@@ -68,9 +48,6 @@ export const AllMembers = () => {
                             >
                                 <TableCell className="font-medium">
                                     {member.account}
-                                </TableCell>
-                                <TableCell>
-                                    {formatScore(member.score)}
                                 </TableCell>
                                 <TableCell>
                                     {getMemberLabel(member.memberStatus)}
